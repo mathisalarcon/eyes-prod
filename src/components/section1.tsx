@@ -1,33 +1,82 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+
 export default function Section1() {
 	return (
-		<div className="md:h-[calc(100vh-5.2rem)] w-full relative">
-			<div className="relative md:h-[calc(100vh-5.2rem)] w-full md:w-2/3 flex flex-col items-center justify-center">
-				<p className="uppercase title-outline text-3xl sm:text-5xl md:text-8xl text-center">
+		<div className="relative flex w-full flex-col md:block md:h-[calc(100vh-5.2rem)]">
+			{/* Heading */}
+			<motion.div
+				initial={{ opacity: 0, y: 40 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{ duration: 0.8, ease: "easeOut" }}
+				className="relative flex h-auto w-full flex-col items-center justify-center px-4 py-8 
+                      md:h-[calc(80vh-5.2rem)] md:w-2/3"
+			>
+				<p
+					className="w-full lg:w-[80%] 2xl:w-full text-center uppercase title-outline leading-tight 
+                      text-3xl sm:text-4xl lg:text-5xl 2xl:text-8xl"
+				>
 					Autant se cacher derrière quelque chose qui se voit
 				</p>
-			</div>
-			<div className="relative md:absolute top-0 right-0 md:h-full">
-				<img
+			</motion.div>
+
+			{/* Main Face Image */}
+			<motion.div
+				initial={{ opacity: 0, scale: 0.9 }}
+				animate={{ opacity: 1, scale: 1 }}
+				transition={{ delay: 0.3, duration: 1, ease: "easeOut" }}
+				className="relative mx-auto mt-8 h-[450px] w-[450px] 
+                      md:absolute md:top-0 md:right-0 md:mt-0 md:h-full md:w-2/4 
+                      lg:h-[700px] lg:w-[720px] 
+                      2xl:h-[822px] 2xl:w-[882px]"
+			>
+				<Image
 					src="/face_1.png"
 					alt="Face 1"
-					className="mx-auto md:h-[calc(100vh-5.2rem)] w-full sm:w-2/3 md:w-full"
+					fill
+					priority
+					quality={100}
+					className="h-[450px] w-[600px]"
 				/>
-			</div>
-			<div className="fil-rouge absolute left-1/2 top-140 max-h-70 overflow-hidden">
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="501"
-					height="491"
-					viewBox="0 0 501 491"
-					fill="none"
-				>
-					<path
-						d="M2.65283 0.294189C2.65283 214.193 280.691 -70.6242 322.281 187.96C355.5 394.5 508 365.5 498 490.5"
-						stroke="#E40000"
-						stroke-width="5"
-					/>
-				</svg>
-			</div>
+			</motion.div>
+
+			{/* Desktop Vector */}
+			<motion.div
+				initial={{ opacity: 0, x: -50 }}
+				animate={{ opacity: 1, x: 0 }}
+				transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
+				className="relative hidden md:flex justify-center 
+                      md:absolute md:left-1/3 md:ml-30 
+                      lg:top-[365px] 2xl:top-[465px] mt-6 2xl:mt-10 -top-72 xlll:mt-20"
+			>
+				<Image
+					src="/Line 1.svg"
+					alt="Fil rouge"
+					width={400}
+					height={800}
+					priority
+					className="h-auto w-[150px] sm:w-[250px] md:w-[400px] lg:w-[70%] xlll:w-[100px]"
+				/>
+			</motion.div>
+
+			{/* Mobile Vector */}
+			<motion.div
+				initial={{ opacity: 0, y: 50 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{ delay: 0.8, duration: 0.7, ease: "easeOut" }}
+				className="relative flex md:hidden justify-center -mt-[525px] ml-15 -z-50"
+			>
+				<Image
+					src="/Vector3.png"
+					alt="Fil rouge"
+					width={400}
+					height={800}
+					priority
+					className="w-[220px] mm:w-[300px] h-[485px]"
+				/>
+			</motion.div>
 		</div>
 	);
 }

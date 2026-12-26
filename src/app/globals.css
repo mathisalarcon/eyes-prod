@@ -10,6 +10,10 @@
 	--color-foreground: var(--foreground);
 	--breakpoint-md: 1280px;
 	--breakpoint-sm: 900px;
+	--breakpoint-bb: 768px;
+	--breakpoint-mm: 1024px;
+	--breakpoint-xlll: 1440px;
+	--breakpoint-xxlll: 1920px;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -18,7 +22,9 @@
     --foreground: #ededed;
   }
 } */
-
+html {
+	scroll-behavior: smooth !important;
+}
 body {
 	background: var(--background);
 	color: var(--foreground);
@@ -57,25 +63,25 @@ body {
 
 /* Pour Chrome, Edge, Safari */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+	width: 8px;
+	height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d6001c, #ff003c); /* fil rouge */
-  border-radius: 10px;
+	background: linear-gradient(to bottom, #d6001c, #ff003c);
+	border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #ff1f3d, #ff0055);
+	background: linear-gradient(to bottom, #ff1f3d, #ff0055);
 }
 
 /* Pour Firefox */
-* {
+/* * {
   scrollbar-width: thin;
   scrollbar-color: #d6001c transparent;
-}
+} */
